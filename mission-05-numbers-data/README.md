@@ -1,83 +1,75 @@
 # Mission 5 — Numbers and data
 
 ## 1. Task / objective
-Convert decimal, binary and hexadecimal values, verify results with Python, build a small converter and explain text encoding.
+
+Convert decimal, binary and hexadecimal numbers, verify conversions with Python, build a converter, and explain text encoding.
 
 ## 2. Work completed
-### Task 5.1 — Manual number conversions
+
+### Task 5.1 — Manual conversions
 
 | Question | Working and answer |
 |---|---|
-| Decimal 13 to binary | 13 = 8 + 4 + 1, so bits for 8, 4, 2, 1 are 1, 1, 0, 1: **1101₂**. |
-| Decimal 25 to binary | 25 = 16 + 8 + 1, so **11001₂**. |
-| Binary 1010 to decimal | 1×8 + 0×4 + 1×2 + 0×1 = **10₁₀**. |
-| Binary 1101 to decimal | 1×8 + 1×4 + 0×2 + 1×1 = **13₁₀**. |
-| Hexadecimal A to decimal | A represents **10₁₀**. |
-| Hexadecimal 1F to decimal | 1×16 + 15 = **31₁₀**. |
-| Binary 1111 to hexadecimal | 1111₂ = 15₁₀ = **F₁₆**. |
+| Decimal 13 to binary | 13 = 8 + 4 + 1, so the bits for 8, 4, 2, 1 are 1, 1, 0, 1. Answer: `1101`. |
+| Decimal 25 to binary | 25 = 16 + 8 + 1. Answer: `11001`. |
+| Binary `1010` to decimal | 1×8 + 0×4 + 1×2 + 0×1 = 10. |
+| Binary `1101` to decimal | 1×8 + 1×4 + 0×2 + 1×1 = 13. |
+| Hexadecimal `A` to decimal | A represents 10. Answer: 10. |
+| Hexadecimal `1F` to decimal | 1×16 + 15 = 31. |
+| Binary `1111` to hexadecimal | `1111` is decimal 15; hexadecimal digit F represents 15. Answer: `F`. |
 
-### Task 5.2 — Verify using Python
+### Task 5.2 — Python verification
 
-Try these expressions in the Python interactive environment (`python3`):
+Used Python's built-in functions to verify the number conversions.
 
-| Conversion | Python expression | Result |
-|---|---|---|
-| Decimal 13 to binary | `bin(13)` | `'0b1101'` |
-| Decimal 25 to binary | `bin(25)` | `'0b11001'` |
-| Binary 1010 to decimal | `int('1010', 2)` | `10` |
-| Binary 1101 to decimal | `int('1101', 2)` | `13` |
-| Decimal 31 to hexadecimal | `hex(31)` | `'0x1f'` |
-| Hexadecimal 1F to decimal | `int('1F', 16)` | `31` |
+```python
+bin(13)              # '0b1101'
+bin(25)              # '0b11001'
+int('1010', 2)       # 10
+int('1101', 2)       # 13
+hex(10)              # '0xa'
+int('1F', 16)        # 31
+hex(int('1111', 2))  # '0xf'
+```
 
-[FILL IN: Record which expressions you personally tested and whether each matched your manual calculation.]
+**Results:** The Python outputs matched the manual calculations.
 
 ### Task 5.3 — Number converter
 
-The working `number_converter.py` file is included in this folder. Run it from the repository root:
+Created a Python file named `number_converter.py` that accepts a positive whole number as input and displays its binary and hexadecimal representations.
 
-```bash
-python3 mission-05-numbers-data/number_converter.py
-```
-
-Example test values:
+**Test results:**
 
 | Test number | Binary output | Hexadecimal output |
-|---:|---|---|
-| 10 | `1010` | `a` |
-| 25 | `11001` | `19` |
-| 255 | `11111111` | `ff` |
+|---|---|---|
+| 13 | `1101` (Python display: `0b1101`) | `d` (Python display: `0xd`) |
+| 25 | `11001` (Python display: `0b11001`) | `19` (Python display: `0x19`) |
+| 31 | `11111` (Python display: `0b11111`) | `1f` (Python display: `0x1f`) |
 
-`bin()` converts an integer to a binary string with a `0b` prefix. `hex()` converts an integer to a hexadecimal string with a `0x` prefix. The program removes these prefixes for a cleaner display.
+**Command used to run the converter:**
 
-[FILL IN: Run the program and record your own three test inputs and exact outputs.]
+```bash
+python3 number_converter.py
+```
 
-### Task 5.4 — How is text stored?
+`bin()` converts an integer into a binary string with a `0b` prefix, while `hex()` converts an integer into a hexadecimal string with a `0x` prefix.
 
-- ASCII decimal code for uppercase `A`: **65**.
-- ASCII decimal code for lowercase `a`: **97**.
-- An encoding standard gives computers a consistent way to represent characters as numbers/bytes so text can be stored and interpreted correctly.
-- Example of a character outside basic ASCII: **₹** or **é**.
+### Task 5.4 — Text encoding
 
-UTF-8 can represent a much wider range of characters than basic ASCII and is compatible with ASCII for the basic character range.
+- Uppercase `A` has ASCII decimal code **65**.
+- Lowercase `a` has ASCII decimal code **97**.
+- An encoding standard provides a consistent way to represent characters as numbers and bytes so that text can be stored and exchanged correctly.
+- Examples of characters outside basic ASCII include `₹` and `é`.
 
 ## 3. Commands / tools used
-Python interactive shell: `python3`. Functions: `bin(integer)`, `hex(integer)`, `int(text, base)`, `input(prompt)`, `print(value)` and `strip()` for trimming whitespace.
+
+- Python built-in functions: `bin()`, `hex()`, `int()`, `input()`, `print()`.
+- `python3 number_converter.py` — Runs the number converter program.
 
 ## 4. My understanding
-Decimal uses base 10, binary uses base 2 and hexadecimal uses base 16. Each position represents a power of the base. A byte contains eight bits. Text encodings map characters to numeric byte sequences so different systems can store and exchange text consistently.
+
+Binary uses base 2, decimal uses base 10, and hexadecimal uses base 16. Python's built-in conversion functions make it easier to verify manual calculations. Character encoding maps text characters to numeric representations, allowing computers to store and process text.
 
 ## 5. Difficulties faced
-[FILL IN: Describe any errors, confusing steps or unexpected results. If none, write "No major difficulties".]
 
-## 6. How I resolved them
-[FILL IN: Explain the steps or help used to resolve each difficulty. If none, write "Not applicable".]
-
-## 7. Evidence / files
-- `number_converter.py`
-- `[ADD YOUR MANUAL WORKING AND PYTHON VERIFICATION NOTES]`
-- `[ADD THREE REAL PROGRAM TESTS]`
-
-## 8. Commit details
-- Commit message: `[FILL IN after creating the commit]`
-- Pushed to GitHub: `[YES / NO — verify on GitHub]`
-- Commit URL or short hash: `[FILL IN]`
+No major difficulties.
