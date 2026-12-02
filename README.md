@@ -43,10 +43,6 @@ A mission-based exploration of computer fundamentals, macOS Terminal, operating 
 
 `A well-organised repository makes the work easy to inspect. A final review checks that the required files exist, programs work, privacy is protected and the latest commits are available online.`
 
-## Mission completion and commits
-
-Each mission is intended to be completed, documented and committed separately before starting the next mission. The commit details in each mission README are placeholders until the work is actually committed and pushed. Do not claim a push, Pull Request or observation that you have not completed.
-
 ## Repository structure
 
 ```text
