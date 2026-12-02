@@ -1,26 +1,17 @@
-"""Convert a positive decimal whole number to binary and hexadecimal."""
-
-
 def main():
-    raw_value = input("Enter a positive decimal whole number: ").strip()
-
+    raw_value = input("Enter a positive whole number: ").strip()
+    
     try:
         number = int(raw_value)
+        if number <= 0:
+            print("Please enter a positive whole number greater than zero.")
+            return
     except ValueError:
-        print("Please enter a valid whole number.")
+        print("Invalid input. Please enter a whole number, such as 13.")
         return
-
-    if number <= 0:
-        print("Please enter a positive whole number greater than zero.")
-        return
-
-    binary_value = bin(number)[2:]
-    hexadecimal_value = hex(number)[2:]
-
-    print(f"Decimal: {number}")
-    print(f"Binary: {binary_value}")
-    print(f"Hexadecimal: {hexadecimal_value}")
-
+        
+    print(f"Binary: {bin(number)}")
+    print(f"Hexadecimal: {hex(number)}")
 
 if __name__ == "__main__":
     main()
