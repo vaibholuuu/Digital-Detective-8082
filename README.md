@@ -8,8 +8,7 @@ A mission-based exploration of computer fundamentals, macOS Terminal, operating 
 - USN: `2402608082`
 - Campus / section: `Bengaluru, KA 560059`
 - GitHub username: `vaibholuuu`
-- Repository name: `digital-detective-8082`
-- Repository URL: `[URL](https://github.com/vaibholuuu/Digital-Detective-8082)`
+- Repository name: `Digital-Detective-8082`
 - Operating system: macOS
 - Python version: `3.13.13`
 - Git version: `Git Version 2.54.0, Apple Git-157`
