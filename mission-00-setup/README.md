@@ -8,6 +8,7 @@ Create a public GitHub repository with the required mission folders and a root R
 - Added a README to every mission folder.
 - Added the Python converter file in Mission 5.
 - I made a repository named digital-detective-8082
+  
 ## 3. Commands / tools used
 - Finder: create, locate and organise folders.
 - Text editor: create and edit Markdown files.
@@ -24,4 +25,4 @@ Did not face any major difficulties.
 - Root `README.md`
 - Mission folders `mission-00-setup` through `mission-08-final-report`
 - `mission-05-numbers-data/number_converter.py`
-- `evidence/` (add privacy-safe screenshots if required)
+- `evidence/`
