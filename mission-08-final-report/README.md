@@ -21,8 +21,8 @@ Review the repository structure, complete the root README, verify mission commit
 ### My Details
 
 - **Repository name:** `Digital-Detective-8082`
-- **GitHub repository URL:** [Digital-Detective-8082]([(https://github.com/vaibholuuu/Digital-Detective-8082)])
-
+- **GitHub repository URL:** [Digital-Detective-8082](https://github.com/vaibholuuu/Digital-Detective-8082?utm_source=chatgpt.com)
+  
 ## 3. Commands / tools used
 
 Finder, text editor and GitHub website.
