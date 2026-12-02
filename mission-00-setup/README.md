@@ -6,6 +6,7 @@ Create a public GitHub repository with the required mission folders and a root R
 ## 2. Work completed
 - Prepared the folder structure for Missions 0–8.
 - Added a README to every mission folder.
+- Added the Python print file in Mission 4.
 - Added the Python converter file in Mission 5.
 - I made a repository named digital-detective-8082
   
@@ -24,5 +25,6 @@ Did not face any major difficulties.
 ## 6. Evidence / files
 - Root `README.md`
 - Mission folders `mission-00-setup` through `mission-08-final-report`
+- `mission-04-programs/hello.py`
 - `mission-05-numbers-data/number_converter.py`
 - `evidence/`
