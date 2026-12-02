@@ -1,61 +1,56 @@
-# Mission 6 — Git and GitHub
+# Mission 7 — How computers communicate
 
 ## 1. Task / objective
 
-Explain the Git workflow, create a branch, open a Pull Request and describe collaboration.
+Explain network concepts, observe connectivity and DNS lookup, and describe what happens when a website opens.
 
 ## 2. Work completed
 
-### Task 6.1 — Basic Git workflow
+### Task 7.1 — Network concepts
 
-| Git operation | What it does |
-|---|---|
-| Check repository status | Shows changed, staged and untracked files. |
-| Stage selected changes | Selects changes to be included in the next commit. |
-| Create a commit | Saves a snapshot of the staged changes in local repository history. |
-| View commit history | Shows previous commits and their messages. |
+| Concept | Explanation | Example |
+|---|---|---|
+| LAN | A network covering a limited area. | Home or college lab network |
+| MAN | A network spanning a city or large campus area. | City-wide institutional network |
+| WAN | A network spanning large geographical areas. | The Internet |
+| DNS | Translates domain names into IP addresses. | Looking up a website domain |
+| Router | Connects networks and forwards data between them. | Home Wi-Fi router |
+| Protocol | Rules that devices follow to communicate. | HTTPS, TCP or IP |
+| Packet switching | Splits data into packets that can travel across a network. | Web data sent over the Internet |
+| Client-server | A client requests a service and a server provides it. | Browser requesting a web page |
 
-Staging prepares selected changes for a commit. Committing records the staged snapshot in the repository's history. A commit remains local until it is pushed to GitHub.
+### Task 7.2 — Connectivity and DNS observations
 
-### Task 6.2 — Branch
+On my Mac, I used the following commands to understand network connectivity and DNS lookup:
 
-The required branch name is `update-about`.
+```bash
+ping -c 4 example.com
+nslookup example.com
+```
 
-The root README should contain a short section titled **My Learning** with two or three things learned so far.
+- A connectivity test helps check whether a destination can be reached and gives an indication of response time or packet loss. Some hosts or networks may block ping.
+- A DNS lookup shows DNS records, commonly including the IP address associated with a domain.
+- DNS lets people use domain names instead of remembering numeric IP addresses.
 
-After creating the branch, I need to add a section called `My Learning` to the main README and include two or three concepts I have learned during the previous missions.
+**My result:** DNS is useful because we normally remember website names instead of IP addresses. DNS helps the browser find the address of the website.
 
-### Task 6.3 — Pull Request
+### Task 7.3 — What happens when a website opens?
 
-A branch is a separate line of development. A Pull Request (PR) asks for changes from one branch to be reviewed and considered for merging into another branch.
-
-Pull Requests help developers discuss, review and check changes before combining them with the main branch.
-
-- **Pull Request URL:** [Fill in if created]
-- **Status:** [Open / Merged / Not created]
-- **Merge:** Only merge if instructed by the instructor.
-
-### Task 6.4 — Git command glossary
-
-| Operation | Explanation |
-|---|---|
-| Initialise | Starts Git version tracking in a folder. |
-| Check status | Shows the state of working-tree and staged changes. |
-| Stage | Selects changes for the next commit. |
-| Commit | Records staged changes in local history. |
-| View history | Displays earlier commits. |
-| Create/list branches | Creates a separate line of work or shows existing branches. |
-| Switch branches | Changes the current working branch. |
-| Publish changes | Pushes local commits to a remote repository. |
-| Retrieve remote changes | Fetches or pulls changes from a remote repository. |
+1. The user enters a website address in a browser; the browser acts as a client.
+2. The client needs the server's network address, so it asks DNS to resolve the domain name.
+3. The device sends network traffic through its local network and router.
+4. Data is carried across networks using protocols such as IP and TCP; HTTPS protects web communication using encryption.
+5. The browser sends a request to the website's server.
+6. The server processes the request and sends a response, such as page content and related resources.
+7. The browser interprets the response and displays the website to the user.
 
 ## 3. Commands / tools used
 
-GitHub website and Git/GitHub Desktop or another Git interface.
+`ping -c 4 example.com`, `nslookup example.com`, and a web browser.
 
 ## 4. My understanding
 
-Git tracks changes over time, while GitHub hosts repositories online. Staging selects changes, commits save them in the local repository, and pushing publishes commits to the remote repository. Branches and Pull Requests make collaboration easier by allowing changes to be developed and reviewed separately.
+Networks let devices exchange information. DNS connects human-readable domain names to network addresses, routers forward traffic, and protocols define how devices communicate. In client-server communication, the browser requests information and a server responds.
 
 ## 5. Difficulties faced
 
