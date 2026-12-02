@@ -2,19 +2,17 @@
 
 A mission-based exploration of computer fundamentals, macOS Terminal, operating systems, programs, number systems, Git/GitHub and computer networks.
 
-> **Before publishing:** Replace every `[FILL IN]` or `[ADD YOUR ...]` placeholder with your own verified information. Do not publish private information such as your Mac username, device name, serial number, Wi-Fi name, IP address, passwords or access tokens.
-
 ## Student and repository details
 
-- Student name: `[FILL IN — only if instructor permits public disclosure]`
-- USN: `[DO NOT PUBLISH unless instructor explicitly permits it]`
-- Campus / section: `[FILL IN if appropriate]`
-- GitHub username: `[FILL IN]`
-- Repository name: `digital-detective-XXXX` (replace `XXXX` with the last four digits of your USN)
-- Repository URL: `[ADD YOUR PUBLIC GITHUB REPOSITORY URL]`
+- Student name: `Vaibhav Gupta`
+- USN: `2402608082`
+- Campus / section: `Bengaluru, KA 560059`
+- GitHub username: `vaibholuuu`
+- Repository name: `digital-detective-8082`
+- Repository URL: `[URL](https://github.com/vaibholuuu/Digital-Detective-8082)`
 - Operating system: macOS
-- Python version: `[FILL IN after running python3 --version]`
-- Git version: `[FILL IN after running git --version]`
+- Python version: `3.13.13`
+- Git version: `Git Version 2.54.0, Apple Git-157`
 
 ## Mission index
 
@@ -42,20 +40,9 @@ A mission-based exploration of computer fundamentals, macOS Terminal, operating 
 - Git version control, commits, branches and Pull Requests
 - LAN, MAN, WAN, DNS, routers, protocols, packet switching and client-server communication
 
-## Run the number converter
-
-From the repository root, run:
-
-```bash
-cd mission-05-numbers-data
-python3 number_converter.py
-```
-
-Enter a positive whole number when prompted. The program displays its binary and hexadecimal representations.
-
 ## Learning summary
 
-`[WRITE 4–6 sentences in your own words about what you learned, what practical work you completed, and which topic was most useful or challenging.]`
+`A well-organised repository makes the work easy to inspect. A final review checks that the required files exist, programs work, privacy is protected and the latest commits are available online.`
 
 ## Mission completion and commits
 
