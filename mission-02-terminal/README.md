@@ -2,46 +2,29 @@
 
 ## 1. Task / Objective
 
-The objective of this mission was to become familiar with the macOS Terminal and understand how to interact with the operating system using command-line instructions.
-
-The tasks focused on:
-- Navigating directories and inspecting files.
-- Creating, copying, moving, renaming and deleting practice files.
-- Understanding command flags and options.
-- Learning how input/output redirection and pipes work.
-- Understanding package managers and the role of Homebrew in macOS.
-
----
+The objective of this mission was to practise using the macOS Terminal for directory navigation and file management, understand command-line flags and pipes, and learn the purpose of package managers.
 
 ## 2. Work Completed
 
-### Task 2.1 — Basic Terminal Commands
+### Task 2.1 — Basic Terminal Command Reference
 
-I explored the basic commands used to navigate directories and manage files through the macOS Terminal.
+I explored the following commands to understand basic directory navigation and file operations.
 
-| Command | Purpose |
-|---|---|
-| `pwd` | Displays the current working directory. |
-| `ls` | Lists files and folders in the current directory. |
-| `ls -l` | Displays files in a detailed format, including permissions and file sizes. |
-| `cd ..` | Moves one level up to the parent directory. |
-| `mkdir practice` | Creates a directory named `practice`. |
-| `touch practice/notes.txt` | Creates an empty text file. |
-| `cp practice/notes.txt practice/notes-copy.txt` | Creates a copy of an existing file. |
-| `mv practice/notes-copy.txt practice/backup.txt` | Renames or moves a file. |
-| `cat practice/notes.txt` | Displays the contents of a text file. |
-
-**Observations:**
-- `pwd` helped identify the current working directory.
-- `ls` displayed the files and directories available in the current location.
-- `mkdir` and `touch` were useful for creating directories and files.
-- `cp` created a duplicate without modifying the original.
-- `mv` allowed files to be renamed or relocated.
-- `cat` displayed the contents of text files directly in the Terminal.
+| Operation | Command | Description |
+|---|---|---|
+| Show current location | `pwd` | Displays the current working directory. |
+| List files | `ls` | Lists files and folders in the current directory. |
+| Detailed listing | `ls -l` | Displays detailed file information. |
+| Go to parent directory | `cd ..` | Moves one level up to the parent directory. |
+| Create a folder | `mkdir practice` | Creates a new directory named `practice`. |
+| Create a file | `touch notes.txt` | Creates an empty text file. |
+| Copy a file | `cp notes.txt copy.txt` | Creates a copy of an existing file. |
+| Rename a file | `mv copy.txt new-copy.txt` | Renames the file. |
+| View file contents | `cat notes.txt` | Displays the contents of a text file. |
 
 ### Task 2.2 — Safe File Creation and Modification
 
-For this task, I used a dedicated `terminal-practice` directory to practise file operations without affecting other assignment files.
+I practised file operations inside a dedicated `terminal-practice` directory within my assignment repository.
 
 The following commands were used:
 
@@ -49,85 +32,84 @@ The following commands were used:
 mkdir -p terminal-practice
 cd terminal-practice
 
-touch diary.txt
+printf "First line\n" > practice.txt
+printf "Second line\n" >> practice.txt
 
-echo "First line" > diary.txt
-echo "Second line" >> diary.txt
+cat practice.txt
 
-cat diary.txt
-
-cp diary.txt diary-backup.txt
-
-mv diary-backup.txt diary-copy.txt
+cp practice.txt practice-backup.txt
+mv practice-backup.txt renamed-backup.txt
 ```
 
-**Understanding file operations:**
+**Understanding the operations:**
 
-| Operator / Command | Explanation |
-|---|---|
-| `>` | Creates a file or replaces its existing contents. |
-| `>>` | Appends new content without deleting existing content. |
-| `cp` | Creates a duplicate of a file. |
-| `mv` | Moves or renames a file. |
-| `cat` | Displays file contents. |
+- `>` writes new content to a file, replacing any existing content.
+- `>>` appends new content to the end of a file without removing existing content.
+- `cp` creates a duplicate of a file while keeping the original unchanged.
+- `mv` moves a file or renames it when used within the same directory.
+- `pwd` displays the current working directory.
+- `ls` helps inspect the files and folders available in the current directory.
 
-**Expected output of `cat diary.txt`:**
+**Expected output of `cat practice.txt`:**
 
 ```text
 First line
 Second line
 ```
 
-**Final practice directory structure:**
+**Expected final directory structure:**
 
 ```text
 terminal-practice/
-├── diary.txt
-└── diary-copy.txt
+├── practice.txt
+└── renamed-backup.txt
 ```
 
-This exercise demonstrated how files can be created, modified, copied and renamed using simple Terminal commands.
+This exercise helped me understand how to create, modify, copy and rename files safely using Terminal commands.
 
 ### Task 2.3 — Understanding Flags and Pipes
 
 I explored command flags and pipes to understand how commands can be customised and combined.
 
-| Command | Function |
+**Commands practised:**
+
+```bash
+ls
+ls -lah
+ls -l | head
+```
+
+**Explanation of flags:**
+
+| Flag | Description |
 |---|---|
-| `ls` | Displays a basic directory listing. |
-| `ls -l` | Displays a detailed listing. |
-| `ls -la` | Displays detailed information, including hidden files. |
-| `ls -lah` | Displays hidden files with detailed, human-readable file sizes. |
-| `ls -lah \| head -n 5` | Displays only the first five lines of the directory listing. |
-
-**Understanding flags:**
-
-- `-l`: Displays files in long listing format.
-- `-a`: Includes hidden files and directories.
-- `-h`: Displays file sizes in a human-readable format.
+| `-l` | Displays files in long listing format with detailed information. |
+| `-a` | Includes hidden files and directories. |
+| `-h` | Displays file sizes in a human-readable format. |
 
 **Understanding pipes (`|`):**
 
-A pipe passes the output of one command as input to another command.
+A pipe sends the output of the command on its left as input to the command on its right.
 
 For example:
 
 ```bash
-ls -lah | head -n 5
+ls -l | head
 ```
 
-Here:
-1. `ls -lah` generates a detailed directory listing.
-2. The pipe (`|`) sends that output to the next command.
-3. `head -n 5` displays only the first five lines.
+- `ls -l` generates a detailed directory listing.
+- `|` passes the output to the next command.
+- `head` displays only the first few lines of the output (10 lines by default).
 
-This demonstrated how multiple commands can be combined to perform operations more efficiently.
+This helped me understand how multiple commands can work together to perform operations efficiently.
 
 ### Task 2.4 — Understanding Package Managers
 
-I studied the purpose of package managers and explored Homebrew, a popular package manager for macOS.
+A package manager is a tool used to install, update and remove software while managing dependencies.
 
-The following commands were used to check its availability:
+**Homebrew** is a popular package manager for macOS that simplifies software management through Terminal commands.
+
+The following commands can be used to check its availability:
 
 ```bash
 brew --version
@@ -136,121 +118,62 @@ brew list
 
 **Purpose of the commands:**
 
-- `brew --version`: Checks whether Homebrew is installed and displays its version.
-- `brew list`: Displays the packages installed through Homebrew.
+- `brew --version` checks whether Homebrew is installed and displays its version.
+- `brew list` displays the packages installed through Homebrew.
 
-**What is a package manager?**
+As instructed, I did not install or uninstall any software for this task. If Homebrew was unavailable, it was to be recorded as not installed.
 
-A package manager is a tool that simplifies the installation, updating and removal of software.
-
-Homebrew helps macOS users manage software packages and their dependencies through Terminal commands rather than manually downloading and configuring every application.
-
-**My observation:**
-
-[FILL IN: State whether Homebrew was already installed. If installed, mention its version. If not installed, write "Homebrew was not installed on my system."]
-
-No additional software was installed or removed during this task.
+**Observation:** Homebrew was already installed.
 
 ---
 
-## 3. Commands and Tools Used
+## 3. Commands / Tools Used
 
 The following commands and utilities were explored during this mission:
 
 | Category | Commands |
 |---|---|
 | Directory navigation | `pwd`, `cd` |
-| Directory inspection | `ls`, `ls -l`, `ls -la`, `ls -lah` |
+| Directory listing | `ls`, `ls -l`, `ls -lah` |
 | Directory creation | `mkdir` |
-| File creation | `touch`, `echo` |
+| File creation and modification | `touch`, `printf` |
 | File operations | `cp`, `mv` |
 | File inspection | `cat`, `head` |
-| Input/output redirection | `>`, `>>` |
-| Command combination | `|` |
+| Redirection operators | `>`, `>>` |
+| Command piping | `\|` |
 | Package management | `brew --version`, `brew list` |
 
 ---
 
 ## 4. My Understanding
 
-Through this mission, I developed a better understanding of how the macOS Terminal works and how command-line operations can simplify everyday file management.
+Through this mission, I developed a basic understanding of how to use the macOS Terminal for everyday file and directory management.
 
-Key concepts I learned:
+The key concepts I learned are:
 
-1. The Terminal allows users to interact with the operating system through text-based commands.
-2. Directories are folders used to organise files and other directories.
-3. Relative paths are interpreted from the current working directory.
-4. The `pwd` command helps identify the location in which commands will operate.
+1. Terminal commands allow users to interact with the operating system through a command-line interface.
+2. The current working directory determines where relative-path commands operate.
+3. Commands such as `pwd` and `ls` help navigate and inspect directories.
+4. File operations such as copying, moving and renaming can be performed directly through the Terminal.
 5. The `>` and `>>` operators perform different types of file redirection.
-6. Command flags modify the behaviour and output of commands.
-7. Pipes allow the output of one command to become the input of another.
+6. Flags modify the behaviour and output of commands.
+7. Pipes (`|`) connect commands by passing output from one command to another.
 8. Package managers such as Homebrew simplify software installation and dependency management.
 
-Overall, this mission helped me become more comfortable with command-line operations and understand why the Terminal is an important tool for developers.
+Overall, this mission improved my familiarity with command-line operations and helped me understand the importance of the Terminal in software development.
 
 ---
 
 ## 5. Difficulties Faced
 
-[FILL IN AFTER VERIFYING]
-
-If no significant issues were encountered:
-
-No major difficulties were encountered while performing the basic Terminal operations. The commands were relatively straightforward once I understood the purpose of each command and its syntax.
+I did not face any particular major difficulties while performing the tasks in this mission. The commands were straightforward to understand and execute, and the exercises helped reinforce the basic concepts of Terminal usage.
 
 ---
 
-## 6. How I Resolved Them
+## 6. Conclusion
 
-[FILL IN AFTER VERIFYING]
+Mission 2 provided practical experience with the macOS Terminal. I learned how to navigate directories, manage files, use command flags and pipes, and understand the purpose of package managers.
 
-If no significant issues were encountered:
+These fundamentals will be useful in future programming assignments and development workflows involving Git, GitHub and other command-line tools.
 
-Not applicable. The tasks were completed using the provided command instructions and by observing the output generated in the Terminal.
-
----
-
-## 7. Evidence / Files
-
-The following evidence can be included to demonstrate the completion of this mission:
-
-- [ ] Screenshot of `pwd` and `ls` commands.
-- [ ] Screenshot showing the `terminal-practice` directory.
-- [ ] Screenshot showing the contents of `diary.txt`.
-- [ ] Screenshot showing `diary-copy.txt` after copying and renaming.
-- [ ] Screenshot demonstrating command flags and pipes.
-- [ ] Screenshot showing the Homebrew version or its unavailability.
-- [ ] Screenshot of the final practice directory structure.
-
-**Privacy note:** Personal usernames, private directory paths and other sensitive information should be hidden or redacted before uploading screenshots to GitHub.
-
----
-
-## 8. Commit Details
-
-| Field | Details |
-|---|---|
-| Commit message | `[FILL IN AFTER COMMITTING]` |
-| Pushed to GitHub | `[YES / NO — VERIFY ON GITHUB]` |
-| Commit short hash | `[FILL IN AFTER COMMITTING]` |
-| Commit URL | `[FILL IN AFTER COMMITTING]` |
-
-**Suggested commit message:**
-
-```bash
-git add .
-git commit -m "Complete Mission 2 - Terminal Basics"
-git push
-```
-
-The commit and push should be performed from the assignment repository after verifying the files and changes.
-
----
-
-## 9. Conclusion
-
-Mission 2 provided practical exposure to the macOS command-line environment. I learned how to navigate directories, create and manage files, inspect command output, use flags and pipes, and understand the role of package managers.
-
-These fundamentals will be useful in future development tasks, especially when working with Git, GitHub, programming environments and command-line development tools.
-
-**Mission 2 completed — Building confidence with the macOS Terminal.**
+**Status: Mission 2 — Completed.**
